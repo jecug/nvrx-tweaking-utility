@@ -85,9 +85,9 @@ After every script, the wrapper checks `HKLM\SOFTWARE\Policies\Microsoft\Windows
 ## BIOS Tweaker
 
 - Bundles SCEWIN with its required AMI drivers under `bin\Release\SCEWIN`.
-- Exports and displays every setup variable and option that SCEWIN returns, not only settings recognized by recommendation rules.
-- Built-in semantic rules recommend only when a setting name matches and a compatible option is present. Unmatched settings remain visible and unchanged; there is no user-provided BIOS list.
-- Variables with no selectable option are displayed as read-only. Protected, hidden or unsupported firmware variables that SCEWIN does not export cannot be shown.
+- Exports the board's own NVRAM through SCEWIN and reports how many setup variables it parsed (e.g. `Loaded 4012 setup variables`).
+- The editable list shows only settings that have a safe recommendation **and** a value that differs from the current one. Unmatched, option-less and protected variables are not shown, so nothing is ever written blind.
+- Built-in semantic rules recommend only when a setting name matches and a compatible option is present; there is no user-provided BIOS list.
 - **Write plan** creates a reviewable import script and a backup; **Import NVRAM** applies it and requires reboot. Restore backup stages the previous export for re-import.
 - SCEWIN cannot bypass firmware locks. Some vendors reject protected variables; errors are surfaced, never force-written. Review every recommended change before import.
 
