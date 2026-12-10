@@ -1,15 +1,15 @@
 # Batch coverage
 
-The utility has **82 visible cards and 2 Overview-only maintenance tools**, not a registry-value catalogue.
+The utility has **83 visible cards and 2 Overview-only maintenance tools**, not a registry-value catalogue.
 
 | Item | Count |
 | --- | ---: |
-| Script actions total | 80 |
-| Visible script actions | 78 |
+| Script actions total | 81 |
+| Visible script actions | 79 |
 | Guide links | 4 |
 | Overview-only maintenance actions | 2 |
-| **Visible Tweaks** | **82** |
-| **Backend actions total** | **84** |
+| **Visible Tweaks** | **83** |
+| **Backend actions total** | **85** |
 
 ## Source sections
 
@@ -51,11 +51,11 @@ BIOS Tweaker is a separate editor page, not a batch tweak. It runs the bundled S
 
 ## Other pages
 
-The **Interrupt Tweaker** and **Game Tweaker** are separate editor pages, not part of the 82 visible script tweaks. Interrupt scans present devices and NVMe drives and writes IRQ policy / MSI / priority under
+The **Interrupt Tweaker** and **Game Tweaker** are separate editor pages, not part of the 83 visible script tweaks. Interrupt scans present devices and NVMe drives and writes IRQ policy / MSI / priority under
 tweaks. Interrupt scans present devices and NVMe drives and writes IRQ policy / MSI / priority under
 the device instance key; Game edits the selected game's plain-text config with `.bak` backups,
 including Minecraft Java `options.txt`, and can apply CPU affinity/priority to the running game
-process. Neither is counted in the 82.
+process. Neither is counted in the 83.
 
 ## No Nvrx.bat, no Apply all
 

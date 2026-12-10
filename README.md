@@ -1,6 +1,6 @@
-# Nvrx PC Tweaking Utility V4
+# Nvrx PC Tweaking Utility V4.0.5
 
-**A single-window, black-and-white Windows tweaking utility with a C++ / Dear ImGui front end and a Rust backend.** 82 visible tweak cards backed by the exact batch sections, plus dedicated Interrupt, Game and BIOS Tweaker pages — all in one binary.
+**A single-window, black-and-white Windows tweaking utility with a C++ / Dear ImGui front end and a Rust backend.** 83 visible tweak cards backed by the exact batch sections, plus dedicated Interrupt, Game and BIOS Tweaker pages — all in one binary.
 
 ![Overview](docs/screenshot-overview.png)
 
@@ -16,8 +16,8 @@
 
 ## What it does
 
-- **82 visible cards**:
-  - **78 visible script actions** (80 script actions total, including the 2 Overview-only maintenance tools).
+- **83 visible cards**:
+  - **79 visible script actions** (81 script actions total, including the 2 Overview-only maintenance tools).
   - **4 guide links** (NVIDIA overclock, Ryzen, Intel, NVIDIA driver debloat).
   - **System check** is included in the script-action count.
 - **Overview-only tools:** **Install Important Runtimes** and **Repair Your PC**. They are not shown on the Tweaks page.
@@ -34,7 +34,7 @@
 | Page | Contents |
 | --- | --- |
 | Overview | machine summary, restart, Install Important Runtimes, Repair Your PC |
-| Tweaks | 82 script tweaks with category filter |
+| Tweaks | 83 script tweaks with category filter |
 | Interrupt | IRQ Device Policy / MSI Mode / IRQ Device Priority per device; NVMe feature rows |
 | Game | Minecraft / Fortnite / CS2 / Roblox / Roblox FFlags / Rocket League / Valorant config rows |
 | BIOS | SCEWIN-backed board-specific NVRAM export, semantic recommendations, reviewable import plan and backup restore |
@@ -45,6 +45,7 @@ Each card is a one-way script action, not a fake reversible toggle:
 
 - **Apply** runs the section, **Open guide** opens the URL.
 - **Disable RDP / Remote Access** stops/disables RDP, Remote Assistance, Remote Registry, WinRM and RAS, blocks ports 3389/5985/5986 and locks mstsc/msra.
+- **Repair Internet / Network** restores Ndisuio, WlanSvc, DHCP, DNS and EAP services and renews the address — the recovery card if a network tweak left you offline.
 - **Disable Old Games Support** disables NTVDM, .NET 3.5, DirectPlay, PCA/AppCompat, GameUX, legacy DirectDraw/Direct3D, NetDDE and legacy WAN drivers, and removes the compatibility SDBs/tasks.
 - **Category** filters All / Performance / Guides / System / Privacy / Debloat / Apps / Security / Customization / Tools.
 - Completed/Failed is the script exit code; the log panel was removed.
@@ -128,7 +129,7 @@ frontend/
   Assets/                fonts and PsExec launcher
   ThirdParty/imgui/      Dear ImGui + Win32/DX11 backends
 backend/
-  src/actions.rs         82 visible actions + 2 hidden Overview-only tools
+  src/actions.rs         83 visible actions + 2 hidden Overview-only tools
   src/actions_runtime.rs async runner, PsExec/token, HKCU redirect, status, language repair
   src/system_runner.rs   duplicated SYSTEM-token fallback
   src/interrupt.rs       Interrupt Tweaker: device scan, IRQ registry, NVMe
@@ -142,7 +143,7 @@ docs/                    coverage notes, verification notes and screenshots
 
 ## Coverage and tests
 
-- [Batch coverage](docs/batch-coverage.md) — exactly which 82 visible script tweaks exist and what they run.
+- [Batch coverage](docs/batch-coverage.md) — exactly which 83 visible script tweaks exist and what they run.
 - [Verification notes](docs/verification.md) — build, Rust tests, UI/OCR checks and screenshots.
 - Third-party components and their licenses: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

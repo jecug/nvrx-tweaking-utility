@@ -1,6 +1,23 @@
 # Verification notes
 
-Recorded while building and testing the 82-visible-tweak utility with Interrupt, Game and BIOS Tweaker pages.
+## V4.0.5 — connectivity fixes
+
+- `Disable Unused Drivers` no longer sets `ndisuio` (NDIS user-mode I/O, required for
+  WLAN/WWAN), `dot3svc` (Wired AutoConfig / 802.1X), `EapHost`, `NdisWan`,
+  `NdisVirtualBus`, `Ndu`, `lltdio`, `rspndr` or `NetBIOS` to disabled. Those were the
+  cause of "no internet after tweaks", including on Ethernet via 802.1X.
+- `Disable Unneeded Services` no longer disables `Ndu`.
+- `Apply Network Tweaks` no longer runs `ipconfig /release` before the resets, and now
+  finishes by restoring `Ndisuio`, `Dhcp`, `Dnscache`, `NlaSvc`, `netprofm`, `Wcmsvc`,
+  `WlanSvc`, `dot3svc`, `EapHost` and `Ndu`, then renewing DHCP.
+- New `Repair Internet / Network` card restores every network component and rebinds
+  the adapters, for PCs already left offline.
+- Fixed a malformed `reg add ... /f\ >nul` line in the network script.
+- Regression tests: no tweak may disable a protected network component, and every
+  script must end with an explicit `exit /b` code so a harmless failing command (for
+  example `net start` on an already-running service) is not reported as a failed tweak.
+
+Recorded while building and testing the 83-visible-tweak utility with Interrupt, Game and BIOS Tweaker pages.
 
 ## Environment
 
@@ -37,7 +54,7 @@ cargo test --release --manifest-path backend\Cargo.toml
 ```
 
 ```
-running 28 tests
+running 35 tests
 test game::tests::every_profile_has_unique_ids_and_keys ... ok
 test game::tests::every_profile_rule_has_a_recommended_option ... ok
 test game::tests::group_plan_distributes_the_requested_cpus ... ok
@@ -55,12 +72,12 @@ test tests::long_text_is_truncated ... ok
 test game::tests::loads_the_first_profile_without_panicking ... ok
 test game::tests::switches_profiles_and_rebuilds_rows ... ok
 
-test result: ok. 28 passed; 0 failed
+test result: ok. 35 passed; 0 failed
 ```
 
 ## Actions
 
-`nvrx_action_count` returns **84** (82 visible + 2 Overview-only): 78 visible script actions, 4 guide cards, and 2 Overview-only maintenance tools. The safe
+`nvrx_action_count` returns **85** (83 visible + 2 Overview-only): 79 visible script actions, 4 guide cards, and 2 Overview-only maintenance tools. The safe
 `system_check` tweak was exercised through the real DLL, produced its output and ran as
 `NT AUTHORITY\SYSTEM`; there is no Apply-all action.
 
@@ -95,7 +112,7 @@ Frames were captured from the D3D11 back buffer through `NVRX_SCREENSHOT`; pages
 `NVRX_START_PAGE`. **No synthetic mouse or keyboard input was used** for the captures.
 
 - **Colour:** greyscale (`maxChroma = 0`).
-- **Tweaks:** 82 cards; no Apply-all; category filter; no output/log panel.
+- **Tweaks:** 83 cards; no Apply-all; category filter; no output/log panel.
 - **Interrupt:** scan status, device cards and option menus.
 - **Game:** Minecraft profile, config path, status, rows, current values, CPU selection (logical/physical), priority/affinity button and Minecraft JVM-thread button. The process path still cannot change another game's internal worker-thread count and
 - **Overview:** machine summary, Restart PC, Install Important Runtimes, Repair Your PC.
